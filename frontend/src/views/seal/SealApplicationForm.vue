@@ -8,24 +8,20 @@
 
       <div class="form-card">
         <el-form
+          class="single-column-form"
           ref="formRef"
           :model="form"
           :rules="rules"
           label-width="140px"
           label-position="left"
         >
-          <el-row :gutter="24">
-            <el-col :span="12">
-              <el-form-item label="所在部门">
-                <el-input v-model="form.department" disabled />
-              </el-form-item>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="申请人">
-                <el-input v-model="form.applicant" disabled />
-              </el-form-item>
-            </el-col>
-          </el-row>
+          <el-form-item label="所在部门">
+            <el-input v-model="form.department" disabled />
+          </el-form-item>
+
+          <el-form-item label="申请人">
+            <el-input v-model="form.applicant" disabled />
+          </el-form-item>
 
           <el-form-item label="文件背景" prop="documentBackground">
             <el-input
@@ -40,78 +36,72 @@
             <el-input v-model="form.documentName" placeholder="请输入文件名称" />
           </el-form-item>
 
-          <el-row :gutter="24">
-            <el-col :span="12">
-              <el-form-item label="申请类型" prop="applicationType">
-                <el-select v-model="form.applicationType" placeholder="请选择" style="width: 100%">
-                  <el-option label="报价" value="报价" />
-                  <el-option label="结算" value="结算" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="项目" prop="projectNo">
-                <el-select
-                  v-model="form.projectNo"
-                  filterable
-                  remote
-                  reserve-keyword
-                  placeholder="输入项目编号或名称搜索"
-                  :remote-method="searchProjects"
-                  :loading="projectLoading"
-                  style="width: 100%"
-                  @change="onProjectChange"
-                >
-                  <el-option
-                    v-for="p in projectOptions"
-                    :key="p.id"
-                    :label="`${p.projectNo} - ${p.projectName}`"
-                    :value="p.projectNo"
-                  />
-                </el-select>
-              </el-form-item>
-            </el-col>
-          </el-row>
+          <el-form-item label="申请类型" prop="applicationType">
+            <el-select v-model="form.applicationType" placeholder="请选择" style="width: 100%">
+              <el-option label="报价" value="报价" />
+              <el-option label="结算" value="结算" />
+            </el-select>
+          </el-form-item>
 
-          <el-row :gutter="24">
-            <el-col :span="12">
-              <el-form-item label="我方单位名称" prop="ourEntityName">
-                <el-select
-                  v-model="form.ourEntityName"
-                  placeholder="根据项目自动带出，可重选"
-                  style="width: 100%"
-                >
-                  <el-option
-                    v-for="entity in entityOptions"
-                    :key="entity"
-                    :label="entity"
-                    :value="entity"
-                  />
-                </el-select>
-                <div v-if="selectedProject" class="field-tip">
-                  默认主体：{{ selectedProject.contractEntity }}（客户：{{ selectedProject.customerName }}）
-                </div>
-              </el-form-item>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="代办人">
-                <div class="agent-field">
-                  <el-input
-                    :model-value="form.agent?.name || ''"
-                    placeholder="从企业通讯录选择"
-                    readonly
-                  />
-                  <el-button @click="showContactSelector = true">选择</el-button>
-                  <el-button v-if="form.agent" link type="danger" @click="form.agent = undefined">
-                    清除
-                  </el-button>
-                </div>
-                <div v-if="form.agent" class="field-tip">
-                  {{ form.agent.department }} · {{ form.agent.title }}
-                </div>
-              </el-form-item>
-            </el-col>
-          </el-row>
+          <el-form-item label="项目" prop="projectNos">
+            <el-select
+              v-model="form.projectNos"
+              multiple
+              collapse-tags
+              collapse-tags-tooltip
+              filterable
+              remote
+              reserve-keyword
+              placeholder="输入项目编号或名称搜索"
+              :remote-method="searchProjects"
+              :loading="projectLoading"
+              style="width: 100%"
+              @change="onProjectChange"
+            >
+              <el-option
+                v-for="p in projectOptions"
+                :key="p.id"
+                :label="`${p.projectNo} - ${p.projectName}`"
+                :value="p.projectNo"
+              />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="我方单位名称" prop="ourEntityName">
+            <el-select
+              v-model="form.ourEntityName"
+              placeholder="根据项目自动带出，可重选"
+              style="width: 100%"
+            >
+              <el-option
+                v-for="entity in entityOptions"
+                :key="entity"
+                :label="entity"
+                :value="entity"
+              />
+            </el-select>
+            <div v-if="selectedProjects.length" class="field-tip">
+              默认主体：{{ defaultContractEntity }}；
+              已选项目：{{ selectedProjects.map((p) => p.projectName).join('、') }}
+            </div>
+          </el-form-item>
+
+          <el-form-item label="代办人">
+            <div class="agent-field">
+              <el-input
+                :model-value="form.agent?.name || ''"
+                placeholder="从企业通讯录选择"
+                readonly
+              />
+              <el-button @click="showContactSelector = true">选择</el-button>
+              <el-button v-if="form.agent" link type="danger" @click="form.agent = undefined">
+                清除
+              </el-button>
+            </div>
+            <div v-if="form.agent" class="field-tip">
+              {{ form.agent.department }} · {{ form.agent.title }}
+            </div>
+          </el-form-item>
 
           <el-form-item label="对应报价/结算单" prop="linkedDocuments" required>
             <div class="linked-docs-section">
@@ -119,12 +109,12 @@
                 type="primary"
                 plain
                 :icon="Plus"
-                :disabled="!form.projectNo"
+                :disabled="!form.projectNos.length"
                 @click="showSelector = true"
               >
                 从系统选择单据
               </el-button>
-              <span v-if="!form.projectNo" class="warning-text">请先选择项目</span>
+              <span v-if="!form.projectNos.length" class="warning-text">请先选择项目</span>
               <span v-else-if="form.linkedDocuments.length" class="doc-count">
                 已选 {{ form.linkedDocuments.length }} 条
               </span>
@@ -209,22 +199,17 @@
             />
           </el-form-item>
 
-          <el-row :gutter="24">
-            <el-col :span="12">
-              <el-form-item label="印章类型" prop="sealType">
-                <el-select v-model="form.sealType" style="width: 100%">
-                  <el-option label="公章" value="公章" />
-                  <el-option label="合同章" value="合同章" />
-                  <el-option label="财务章" value="财务章" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="文件份数" prop="copies">
-                <el-input-number v-model="form.copies" :min="1" :max="99" />
-              </el-form-item>
-            </el-col>
-          </el-row>
+          <el-form-item label="印章类型" prop="sealType">
+            <el-select v-model="form.sealType" style="width: 100%">
+              <el-option label="公章" value="公章" />
+              <el-option label="合同章" value="合同章" />
+              <el-option label="财务章" value="财务章" />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="文件份数" prop="copies">
+            <el-input-number v-model="form.copies" :min="1" :max="99" />
+          </el-form-item>
 
           <el-form-item label="用章需求" prop="sealRequirement">
             <el-input v-model="form.sealRequirement" placeholder="如：签字页盖章及骑缝章" />
@@ -271,7 +256,7 @@
 
       <DocumentSelector
         v-model="showSelector"
-        :project-no="form.projectNo || undefined"
+        :project-nos="form.projectNos"
         :exclude-ids="form.linkedDocuments.map((d) => d.docId)"
         @confirm="onDocsSelected"
       />
@@ -329,7 +314,7 @@ const form = ref({
   documentBackground: '',
   documentName: '',
   applicationType: '报价' as SealApplicationType,
-  projectNo: '',
+  projectNos: [] as string[],
   projectName: '',
   linkedDocuments: [] as SealLinkedDocument[],
   ourEntityName: '',
@@ -343,9 +328,13 @@ const form = ref({
   agent: undefined as Contact | undefined,
 })
 
-const selectedProject = computed(() =>
-  form.value.projectNo ? projectStore.getProjectByNo(form.value.projectNo) : undefined
+const selectedProjects = computed(() =>
+  form.value.projectNos
+    .map((projectNo) => projectStore.getProjectByNo(projectNo))
+    .filter((project): project is Project => Boolean(project))
 )
+
+const defaultContractEntity = computed(() => selectedProjects.value[0]?.contractEntity || '')
 
 const totalSealAmount = computed(() =>
   form.value.linkedDocuments.reduce((sum, d) => sum + (d.sealAmount || 0), 0)
@@ -361,7 +350,18 @@ const rules = computed<FormRules>(() => ({
   documentBackground: [{ required: true, message: '请填写文件背景', trigger: 'blur' }],
   documentName: [{ required: true, message: '请填写文件名称', trigger: 'blur' }],
   applicationType: [{ required: true, message: '请选择申请类型', trigger: 'change' }],
-  projectNo: [{ required: true, message: '请选择项目', trigger: 'change' }],
+  projectNos: [
+    {
+      validator: (_rule, value: string[], callback) => {
+        if (!value || value.length === 0) {
+          callback(new Error('请至少选择一个项目'))
+        } else {
+          callback()
+        }
+      },
+      trigger: 'change',
+    },
+  ],
   ourEntityName: [{ required: true, message: '请选择我方单位', trigger: 'change' }],
   linkedDocuments: [
     {
@@ -406,7 +406,7 @@ function loadForEdit(id: string) {
     documentBackground: app.documentBackground,
     documentName: app.documentName,
     applicationType: app.applicationType || app.fileType!,
-    projectNo: app.projectNo,
+    projectNos: app.projectNos?.length ? [...app.projectNos] : [app.projectNo],
     projectName: app.projectName,
     linkedDocuments: sealStore.rebuildLinkedDocumentsForEdit([...app.linkedDocuments]),
     ourEntityName: app.ourEntityName,
@@ -419,13 +419,13 @@ function loadForEdit(id: string) {
     amountMismatchReason: app.amountMismatchReason || '',
     agent: app.agent,
   }
-  const project = projectStore.getProjectByNo(app.projectNo)
-  if (project) {
-    entityOptions.value = project.availableEntities
-    if (!projectOptions.value.find((p) => p.projectNo === project.projectNo)) {
+  for (const projectNo of form.value.projectNos) {
+    const project = projectStore.getProjectByNo(projectNo)
+    if (project && !projectOptions.value.find((p) => p.projectNo === project.projectNo)) {
       projectOptions.value.unshift(project)
     }
   }
+  updateProjectDerivedFields(false)
 }
 
 function searchProjects(keyword: string) {
@@ -436,14 +436,35 @@ function searchProjects(keyword: string) {
   }, 200)
 }
 
-function onProjectChange(projectNo: string) {
-  const project = projectStore.getProjectByNo(projectNo)
-  if (project) {
-    form.value.projectName = project.projectName
-    form.value.ourEntityName = project.contractEntity
-    entityOptions.value = project.availableEntities
-    form.value.linkedDocuments = []
+function updateProjectDerivedFields(resetDocuments = true) {
+  const projects = selectedProjects.value
+  form.value.projectName = projects.map((p) => p.projectName).join('、')
+
+  const entitySet = new Set<string>()
+  for (const project of projects) {
+    project.availableEntities.forEach((entity) => entitySet.add(entity))
   }
+  entityOptions.value = [...entitySet]
+
+  if (projects.length > 0) {
+    const preferred = projects[0].contractEntity
+    if (!form.value.ourEntityName || !entityOptions.value.includes(form.value.ourEntityName)) {
+      form.value.ourEntityName = preferred
+    }
+  } else {
+    form.value.ourEntityName = ''
+    entityOptions.value = []
+  }
+
+  if (resetDocuments) {
+    form.value.linkedDocuments = form.value.linkedDocuments.filter((doc) =>
+      form.value.projectNos.includes(doc.projectNo)
+    )
+  }
+}
+
+function onProjectChange() {
+  updateProjectDerivedFields(true)
 }
 
 function onAgentSelected(contact: Contact) {
@@ -483,7 +504,8 @@ function buildPayload() {
     documentName: form.value.documentName,
     applicationType: form.value.applicationType,
     fileType: form.value.applicationType,
-    projectNo: form.value.projectNo,
+    projectNo: form.value.projectNos[0] || '',
+    projectNos: [...form.value.projectNos],
     projectName: form.value.projectName,
     linkedDocuments: [...form.value.linkedDocuments],
     ourEntityName: form.value.ourEntityName,
@@ -496,7 +518,7 @@ function buildPayload() {
     delegatedTasks: form.value.delegatedTasks,
     agent: form.value.agent,
     amountMismatchReason: showMismatchReason.value ? form.value.amountMismatchReason : undefined,
-    reviewer: '王芳、李明',
+    reviewer: '王芳',
     sealer: '张盖章',
   }
 }
@@ -548,6 +570,10 @@ async function handleSubmit() {
   padding: 24px 32px;
   border-radius: 4px;
   border: 1px solid #e8e8e8;
+}
+
+.single-column-form {
+  max-width: 960px;
 }
 
 .linked-docs-section {

@@ -93,7 +93,7 @@ import { formatAmount, getAvailableAmount } from '@/utils/format'
 
 const props = defineProps<{
   modelValue: boolean
-  projectNo?: string
+  projectNos?: string[]
   excludeIds?: string[]
 }>()
 
@@ -113,7 +113,7 @@ const searchText = ref('')
 const selectedDocs = ref<FinanceDocument[]>([])
 
 const allDocs = computed(() => {
-  const docs = financeStore.getSelectableDocuments(props.projectNo)
+  const docs = financeStore.getSelectableDocuments(props.projectNos)
   if (props.excludeIds?.length) {
     return docs.filter((d) => !props.excludeIds!.includes(d.id))
   }

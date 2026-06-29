@@ -31,11 +31,11 @@ export const useFinanceStore = defineStore('finance', () => {
     )
   }
 
-  function getSelectableDocuments(projectNo?: string): FinanceDocument[] {
+  function getSelectableDocuments(projectNos?: string[]): FinanceDocument[] {
     const all = [...quotations.value, ...settlements.value]
     return all.filter((doc) => {
       if (doc.preliminaryReviewStatus !== '已初审') return false
-      if (projectNo && doc.projectNo !== projectNo) return false
+      if (projectNos?.length && !projectNos.includes(doc.projectNo)) return false
       return getAvailableAmount(doc.totalAmount, doc.sealedAmount) > 0
     })
   }
