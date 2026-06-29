@@ -1,0 +1,9 @@
+.tools/node/
+.tools/node.zip
+node_modules/
+dist/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example

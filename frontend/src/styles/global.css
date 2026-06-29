@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  font-family: 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #f0f2f5;
+}
+
+/* PMS 风格变量 */
+:root {
+  --pms-sidebar-bg: #1d2b3a;
+  --pms-sidebar-active: #1890ff;
+  --pms-header-bg: #fff;
+  --pms-content-bg: #f0f2f5;
+  --pms-primary: #1890ff;
+  --pms-border: #e8e8e8;
+  --pms-table-header: #fafafa;
+}
+
+.page-container {
+  padding: 16px 20px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.filter-card {
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  border: 1px solid var(--pms-border);
+}
+
+.table-card {
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 4px;
+  border: 1px solid var(--pms-border);
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.doc-link {
+  color: var(--pms-primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.doc-link:hover {
+  text-decoration: underline;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+}
+
+.status-draft { background: #f0f0f0; color: #666; }
+.status-pending { background: #e6f7ff; color: #1890ff; }
+.status-approved { background: #f6ffed; color: #52c41a; }
+.status-rejected { background: #fff2f0; color: #ff4d4f; }
+.status-sealed { background: #f9f0ff; color: #722ed1; }
+
+.warning-text {
+  color: #fa8c16;
+  font-size: 12px;
+}
+
+.amount-chinese {
+  color: #666;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.el-table {
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  background: var(--pms-table-header) !important;
+  color: #333;
+  font-weight: 600;
+}
